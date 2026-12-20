@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cfg } from "@/lib/config";
-import { exchangeCode, longLived } from "@/lib/ig";
+import { assignedAccounts, exchangeCode } from "@/lib/ig";
 import { setSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -26,15 +26,12 @@ export async function GET(req: NextRequest) {
   if (!code || !state || state !== req.cookies.get("ig_state")?.value) return back("err=state");
 
   try {
-    const short = await exchangeCode(code, c);
-    let token = short.token;
-    try {
-      token = await longLived(short.token, c.secret);
-    } catch (e) {
-      console.error("Long-lived token olinmadi, qisqa token ishlatiladi", e);
-    }
+    const token = await exchangeCode(code, c);
+    const accounts = await assignedAccounts(token);
+    if (!accounts.length) return back("err=noaccount");
+
     const res = back("ok=1");
-    setSession(res, { t: token, uid: short.uid, iat: Date.now() });
+    setSession(res, { t: token, ig: accounts[0].id, iat: Date.now() });
     return res;
   } catch (e) {
     console.error(e);

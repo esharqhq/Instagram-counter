@@ -1,5 +1,5 @@
 const STEPS = [
-  ["Kirasiz", "Tugmani bosing. Instagram'ning o'z sahifasi ochiladi, login va parolni o'sha yerda kiritasiz."],
+  ["Kirasiz", "Tugmani bosing. Meta'ning rasmiy oynasida Instagram bilan kirasiz va akkauntingizni tanlaysiz."],
   ["Postni tanlaysiz", "Ruxsat bergach, postlaringiz rasmlari bilan ro'yxat bo'lib chiqadi."],
   ["Natijani olasiz", "Ilova postdagi hamma izohlarni oladi, har bir odamnikini sanaydi va g'olibni ko'rsatadi."],
 ];
@@ -26,7 +26,7 @@ export default function Login({ error }: { error: string }) {
         ))}
       </section>
       <p className="wrap note" style={{ paddingBottom: 40 }}>
-        Business yoki Creator akkaunt kerak. Parolingiz bu saytga kelmaydi: kirish Instagram&apos;ning rasmiy oynasida bo&apos;ladi.
+        Business yoki Creator akkaunt kerak. Parolingiz bu saytga kelmaydi: kirish Meta&apos;ning rasmiy oynasida bo&apos;ladi.
       </p>
     </>
   );

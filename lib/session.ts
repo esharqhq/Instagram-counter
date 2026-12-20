@@ -4,10 +4,10 @@ import type { NextResponse } from "next/server";
 import { cfg } from "./config";
 
 /** Instagram token is kept only in an encrypted, httpOnly cookie. Nothing is stored on the server. */
-export type Session = { t: string; uid: string; iat: number };
+export type Session = { t: string; ig: string; iat: number };
 
 export const COOKIE = "ig_sess";
-const MAX_AGE = 60 * 24 * 60 * 60; // 60 kun, long-lived token muddati
+const MAX_AGE = 90 * 24 * 60 * 60; // 90 kun, keyin qayta kirasiz
 
 const key = () => crypto.createHash("sha256").update(cfg().sessionSecret).digest();
 
@@ -25,7 +25,7 @@ export function unseal(v?: string): Session | null {
     const d = crypto.createDecipheriv("aes-256-gcm", key(), b.subarray(0, 12));
     d.setAuthTag(b.subarray(12, 28));
     const s = JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8"));
-    return s && typeof s.t === "string" ? (s as Session) : null;
+    return s && typeof s.t === "string" && typeof s.ig === "string" ? (s as Session) : null;
   } catch {
     return null;
   }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fail, unauth } from "@/lib/http";
-import { ig } from "@/lib/ig";
+import { graph } from "@/lib/ig";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     const after = req.nextUrl.searchParams.get("after");
     if (after) params.after = after;
 
-    const j = await ig("/me/media", params, s.t);
+    const j = await graph(`/${s.ig}/media`, params, s.t);
     const posts = (j.data ?? []).map((m: any) => ({
       id: String(m.id),
       caption: m.caption ? String(m.caption) : "",

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fail, unauth } from "@/lib/http";
-import { ig, igNext } from "@/lib/ig";
+import { graph, graphNext } from "@/lib/ig";
 import { getSession } from "@/lib/session";
 import type { IgComment } from "@/lib/count";
 
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
     }
 
     const out: IgComment[] = [];
-    let page = await ig(`/${id}/comments`, { fields: FIELDS, limit: "50" }, s.t);
+    let page = await graph(`/${id}/comments`, { fields: FIELDS, limit: "50" }, s.t);
     let pages = 1;
     let truncated = false;
 
@@ -44,13 +44,13 @@ export async function GET(req: NextRequest) {
           const next = rp.paging?.next;
           if (!next) break;
           if (++pages > MAX_PAGES) { truncated = true; break; }
-          rp = await igNext(next);
+          rp = await graphNext(next, s.t);
         }
       }
       const next = page.paging?.next;
       if (!next) break;
       if (++pages > MAX_PAGES) { truncated = true; break; }
-      page = await igNext(next);
+      page = await graphNext(next, s.t);
     }
 
     // Javoblar ham alohida qaytgan bo'lishi mumkin: ID bo'yicha takrorlarni olib tashlaymiz.

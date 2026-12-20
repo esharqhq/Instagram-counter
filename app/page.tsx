@@ -9,7 +9,8 @@ import { api, type Post, type User } from "@/lib/types";
 const LOGIN_ERRORS: Record<string, string> = {
   denied: "Instagram'da ruxsat berilmadi. Qayta urinib, \"Ruxsat berish\"ni bosing.",
   state: "Kirish sessiyasi eskirdi. Tugmani qayta bosing.",
-  token: "Instagram token bermadi. App ID, App Secret va Redirect URI to'g'riligini tekshiring.",
+  token: "Meta token bermadi. META_APP_ID, META_APP_SECRET, META_CONFIG_ID va Redirect URL to'g'riligini tekshiring.",
+  noaccount: "Kirishda Instagram akkaunt tanlanmadi. Qayta kirib, Instagram akkauntingizni belgilang.",
   config: "Server sozlanmagan: environment variable'larni tekshiring (README).",
 };
 

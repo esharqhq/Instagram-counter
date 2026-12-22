@@ -14,6 +14,7 @@ export async function GET() {
     u.searchParams.set("config_id", c.configId);
     u.searchParams.set("redirect_uri", c.redirect);
     u.searchParams.set("response_type", "code");
+    u.searchParams.set("override_default_response_type", "true");
     u.searchParams.set("state", state);
     u.searchParams.set("prompt", "login");
 
